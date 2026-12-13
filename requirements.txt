@@ -1,0 +1,19 @@
+# Modified: English comments and API-compatible lower bound, 2026-10-30.
+# Prefer `uv sync --locked` for the tested, reproducible environment.
+yt-dlp>=2024.0.0
+youtube-transcript-api>=1.0.0
+python-dotenv>=1.0.0
+webvtt-py>=0.5.0
+markdown>=3.5.0
+pymdown-extensions>=10.12
+pygments>=2.18.0
+imageio-ffmpeg>=0.6.0
+playwright>=1.40.0
+Pillow>=10.0.0
+pypdfium2>=4.30.0
+# Local ASR fallback; model weights are downloaded only when ASR is run.
+faster-whisper>=1.0.0
+# faster-whisper 1.2.1 passes an open() argument that PyAV 19 removed.
+av>=11,<19
+# Optional Windows NVIDIA runtime: nvidia-cublas-cu12 nvidia-cudnn-cu12
+pytest>=8.0.0

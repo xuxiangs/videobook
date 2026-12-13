@@ -1,0 +1,52 @@
+# Modified for this project on 2026-10-30: local verification and secret exclusions.
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Output directories
+output/
+tmp_subs/
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+memory/
+.claude/settings.local.json
+
+# dedicated Chrome capture profile (cookies, large)
+.capture-profile/
+
+# exported cookies (never commit login state)
+*cookies*.txt
+*cookies*.json
+cookies/
+.auth/
+playwright/.auth/
+
+# Local verification and work products
+.pytest_cache/
+.playwright-cli/
+.ruff_cache/
+.coverage
+htmlcov/
+work/
+outputs/
+
+# Local secret variants
+.env.*
+!.env.example
+*.pem
+*.key

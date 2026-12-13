@@ -1,0 +1,33 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.12.5"
+          enable-cache: false
+      - run: uv sync --locked --python 3.12
+      - run: uv run --frozen python -m pytest tests -q
+      - run: uv run --frozen python tools/verify_local.py
+      - run: node --check assets/reader.js
+      - name: Render and verify the README example
+        run: |
+          mkdir -p output/quickstart
+          cp examples/binary-search.md output/quickstart/book.md
+          uv run --frozen python src/post_process.py output/quickstart/book.md
+          uv run --frozen python src/verify_book.py quickstart --no-transcript

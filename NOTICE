@@ -1,0 +1,48 @@
+VideoBook
+
+This project includes software from Luke-Evan/videobook:
+https://github.com/Luke-Evan/videobook
+Upstream source snapshot: 1a56e776ef376e2279dabf59ec2634a5f4b2579c (main).
+The original Apache License, Version 2.0 is preserved in LICENSE.
+
+Project modifications dated 2026-10-30:
+- Imported the main source archive into an independent repository with new
+  history; excluded all content from the upstream pages branch.
+- Adapted agent prompts, workflow instructions, skill references, and invocation
+  metadata into English while preserving the default Chinese book output.
+- Moved the reusable project skill to .agents/skills/videobook.
+- Declared the existing runtime dependencies in pyproject.toml and regenerated
+  uv.lock; added local verification instructions and a smoke-check script.
+- Replaced the course-specific blanket CC BY-NC footer claim with neutral
+  source-license attribution and clarified local publishing defaults.
+- Replaced the course-specific catalog title and platform-specific footer
+  with a general VideoBook catalog while retaining the upstream source link.
+- Translated the CLI's agent handoff instructions and fixed its render command.
+
+No upstream generated course HTML, e-books, images, or transcripts are bundled.
+Third-party video, subtitle, note, and slide content retains its own ownership
+and license and is not licensed by this software's Apache-2.0 license.
+
+Reader changes dated 2026-10-30 add language-tagged Mermaid source cards,
+clipboard controls, mathematical rendering, escaped markup, responsive chapter
+navigation, persistent light/dark themes, and accessible caption/footer colors.
+Pipeline changes dated 2026-10-30 fix VTT coverage, metadata-failure handling,
+ASR spacing, sample isolation, temporary cookies, blank-frame caching, seek
+timeouts, and multi-part ids; move the correction map to optional dictionaries;
+and add chunked writing, book verification, and a revised book typography.
+The reader and shared writing rules also serve non-video material, and books
+can be filed by course with a generated local bookshelf.
+Pinned browser dependencies are bundled for offline use:
+- Mermaid 10.6.1: see assets/vendor/mermaid/LICENSE.
+- KaTeX 0.19.1: see assets/vendor/katex/LICENSE.
+- KaTeX fonts: see assets/vendor/katex/fonts/OFL.txt (SIL OFL 1.1).
+Package origins, integrity strings, and hashes of the original files are in
+assets/vendor/manifest.json. Those dependencies retain their own licenses.
+
+Changes for the public source release dated 2026-12-13:
+- Updated project metadata, installation instructions, reader attribution and
+  publishing guidance for https://github.com/xuxiangs/videobook.
+- Adapted the rendering and correction tests. Kept books and browser profiles
+  out of the distribution and omitted the optional browser export utility.
+- Included the font copyright and reserved names from the bundled fonts with
+  the license text from https://openfontlicense.org/documents/OFL.txt.

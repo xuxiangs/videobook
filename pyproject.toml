@@ -1,0 +1,33 @@
+# Modified for this project on 2026-10-30.
+[project]
+name = "videobook"
+version = "0.1.0"
+description = "Turn lectures and long-form text into illustrated Markdown and offline HTML books"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+dependencies = [
+    "yt-dlp>=2024.0.0",
+    "youtube-transcript-api>=1.0.0",
+    "python-dotenv>=1.0.0",
+    "webvtt-py>=0.5.0",
+    "markdown>=3.5.0",
+    "pymdown-extensions>=10.12",
+    "pygments>=2.18.0",
+    "imageio-ffmpeg>=0.6.0",
+    "playwright>=1.40.0",
+    "Pillow>=10.0.0",
+    "pypdfium2>=4.30.0",
+    "faster-whisper>=1.0.0",
+    "av>=11,<19",
+]
+
+[project.urls]
+Repository = "https://github.com/xuxiangs/videobook"
+
+[dependency-groups]
+dev = ["pytest>=8.0.0"]
+
+[project.optional-dependencies]
+# CUDA runtime for local ASR on NVIDIA GPUs: uv sync --locked --extra gpu
+gpu = ["nvidia-cublas-cu12", "nvidia-cudnn-cu12"]

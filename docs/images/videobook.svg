@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="310" viewBox="0 0 1200 310" role="img" aria-labelledby="title desc">
+  <title id="title">VideoBook</title>
+  <desc id="desc">A floating video player folds into an illustrated book. Markdown and offline HTML.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".3">
+      <stop stop-color="#0d152e"/><stop offset="1" stop-color="#14264b"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#4a58cf" stop-opacity=".66"/><stop offset="1" stop-color="#3137a4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#564eda"/><stop offset=".55" stop-color="#bc8cfa"/><stop offset="1" stop-color="#ffbd89"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" x2="1" y2="1">
+      <stop stop-color="#a4fce6"/><stop offset="1" stop-color="#48dbda"/>
+    </linearGradient>
+    <linearGradient id="paper">
+      <stop stop-color="#f9fbff"/><stop offset=".82" stop-color="#dce6ff"/><stop offset="1" stop-color="#9aaee5"/>
+    </linearGradient>
+    <linearGradient id="page">
+      <stop stop-color="#c0caf4"/><stop offset=".2" stop-color="#f2f6ff"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#84bcff" opacity=".23"/>
+    </pattern>
+    <path id="star" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12" fill="currentColor"/>
+    <clipPath id="film"><rect width="202" height="122" rx="12"/></clipPath>
+    <clipPath id="frame"><rect width="1200" height="310" rx="23"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="310" fill="url(#bg)"/>
+    <ellipse cx="917" cy="144" rx="375" ry="294" fill="url(#halo)"/>
+    <rect x="616" width="584" height="310" fill="url(#dots)"/>
+    <g fill="none" stroke="#7692da" stroke-width="1.3">
+      <ellipse cx="910" cy="151" rx="240" ry="95" transform="rotate(-14 910 151)" opacity=".4"/>
+      <ellipse cx="910" cy="151" rx="305" ry="163" transform="rotate(-14 910 151)" opacity=".2"/>
+    </g>
+    <g font-family="Inter, 'Segoe UI', Arial, sans-serif">
+      <g transform="translate(70 57)" stroke="#6de6d8" stroke-width="3.6" stroke-linecap="round">
+        <path d="M0 8v5m7-10v15M14-2v25M21 5v11M28 1v19M35 8v5"/>
+      </g>
+      <text x="123" y="74" fill="#abbeda" font-size="17" font-weight="600" letter-spacing="3">MARKDOWN  +  OFFLINE HTML</text>
+      <text x="63" y="181" fill="#fafbff" font-size="106" font-weight="750" letter-spacing="-5">Video<tspan fill="url(#mint)">Book</tspan></text>
+      <text x="70" y="242" fill="#d7e3fa" font-size="30" letter-spacing="-.5">Turn lectures into illustrated books.</text>
+    </g>
+    <use href="#star" x="741" y="108" color="#8bf3ea"/>
+    <use href="#star" x="1063" y="65" color="#ffe1b4"/>
+    <use href="#star" x="1100" y="236" color="#98cfff"/>
+    <circle cx="762" cy="58" r="3.4" fill="#afa4ff"/>
+    <circle cx="1092" cy="125" r="4.3" fill="#75eadf"/>
+    <circle cx="701" cy="204" r="4" fill="#ffbd95"/>
+    <g transform="translate(908 190)">
+      <ellipse cx="5" cy="62" rx="158" ry="15" fill="#071126" opacity=".44"/>
+      <path d="M-177-21Q-91-33 0 8Q103-35 178-23L163 62Q84 42 12 79Q0 87-12 79Q-80 42-163 62Z" fill="#292a78" stroke="#7e86fa" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M-166-24Q-83-40 0 4Q80-41 166-24L155 52Q75 34 0 73Q-75 34-155 52Z" fill="#8d9edb"/>
+      <path d="M-159-36Q-80-46 0-2Q80-46 159-36L150 45Q72 23 0 66Q-72 23-150 45Z" fill="#d5ddff"/>
+      <path d="M-149-50Q-58-51 0-4V60Q-65 18-146 36Z" fill="url(#paper)"/>
+      <path d="M149-50Q58-51 0-4V60Q65 18 146 36Z" fill="url(#page)"/>
+      <g fill="none" stroke="#839ed1" stroke-linecap="round" stroke-width="4">
+        <path d="M-122-13Q-65-13-26 12M-122 1Q-65 1-26 26M-122 15Q-89 14-68 21"/>
+        <path d="M122-13Q65-13 26 12M122 1Q65 1 26 26M82 19Q53 24 26 40"/>
+      </g>
+      <path d="M103 7Q113 5 124 5L120 76L109 65L96 78Z" fill="#ff976c"/>
+    </g>
+    <g transform="translate(799 47) rotate(-6 101 61)">
+      <rect x="-5" y="-5" width="212" height="132" rx="16" fill="#162550" stroke="#dce5ff" stroke-width="2"/>
+      <g clip-path="url(#film)">
+        <rect width="202" height="122" fill="url(#sky)"/>
+        <circle cx="149" cy="48" r="23" fill="#ffe7b3"/>
+        <path d="M0 60L37 31L77 70L113 43L167 81L202 56V130H0Z" fill="#7760c8"/>
+        <path d="M0 53L30 76L57 62L99 93L153 60L175 72L202 49V130H0Z" fill="#434199"/>
+        <path d="M0 76L31 91L67 79L130 98L201 69L205 132H0Z" fill="#1c255e"/>
+        <circle cx="101" cy="55" r="25" fill="#101c48" fill-opacity=".68" stroke="#fff" stroke-width="2"/>
+        <path d="M95 43L113 55L95 67Z" fill="#fff" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/>
+        <rect x="15" y="105" width="172" height="4" rx="2" fill="#9ba6d8"/>
+        <rect x="15" y="105" width="110" height="4" rx="2" fill="#71f1d8"/>
+        <circle cx="125" cy="107" r="5" fill="#fafbff"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,219 @@
+/* Book typography: warm paper, one ink-blue accent, and no web-card effects. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  color-scheme: light;
+  --font-body: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --font-heading: 'Noto Serif CJK SC', 'Source Han Serif SC', 'Songti SC', var(--font-body);
+  --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --bg-primary: #fbfaf7;
+  --bg-secondary: #fffefb;
+  --bg-card: #f3f1ea;
+  --bg-code: #f4f2ec;
+  --note-bg: #f8f0e0;
+  --text-primary: #24272b;
+  --text-secondary: #4e545b;
+  --text-muted: #646a71;
+  --accent: #1d5b85;
+  --note-text: #7a4e10;
+  --code-text: #24272b;
+  --tok-keyword: #1d5b85;
+  --tok-string: #2f6b45;
+  --tok-comment: #646a71;
+  --tok-number: #8a4b12;
+  --accent-glow: rgba(29, 91, 133, 0.08);
+  --border: #dedad0;
+  --border-subtle: #ebe8e0;
+  --radius: 6px;
+  --shadow: 0 8px 30px rgba(36, 39, 43, 0.12);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.85;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-wrap: break-word;
+  line-break: strict;
+  text-autospace: normal;
+  text-spacing-trim: normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Headings ── */
+h1, h2, h3, h4 { font-family: var(--font-heading); color: var(--text-primary); line-height: 1.4; }
+h1 { font-size: 1.95em; font-weight: 700; margin: 0 0 .7em; }
+h2 {
+  font-size: 1.42em; font-weight: 700;
+  margin: 2.8em 0 1em; padding-top: 1.3em;
+  border-top: 1px solid var(--border);
+}
+h3 { font-size: 1.15em; font-weight: 700; margin: 2.2em 0 .6em; }
+h4 { font-size: 1em; font-weight: 700; margin: 1.8em 0 .5em; }
+
+/* ── Text ── */
+p { margin: 0 0 1em; }
+strong { font-weight: 600; }
+/* Slanted Chinese is a synthetic distortion, so emphasis stays upright. */
+em { font-style: normal; color: var(--text-secondary); }
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+a:hover { text-decoration-color: var(--accent); }
+ul, ol { margin: .4em 0 1.2em 1.5em; }
+li { margin: .3em 0; }
+li::marker { color: var(--text-muted); }
+hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 2.6em 0; }
+
+/* ── Quotes and callouts ── */
+blockquote {
+  margin: 1.6em 0;
+  padding: .1em 0 .1em 1.1em;
+  border-left: 2px solid var(--border);
+  color: var(--text-secondary);
+}
+blockquote p:last-child, blockquote ul:last-child, blockquote ol:last-child { margin-bottom: 0; }
+.book-content > h1 + blockquote {
+  margin: 0 0 2em; padding: 0; border: 0;
+  font-size: .88em; line-height: 1.8;
+}
+.callout { border: 0; border-radius: var(--radius); padding: .9em 1.15em; color: var(--text-primary); }
+.callout-note { background: var(--note-bg); }
+.callout-note > p:first-child strong:first-child { color: var(--note-text); }
+.callout-key { background: var(--bg-card); }
+.callout-key > p:first-child { margin-bottom: .3em; }
+.callout-key > p:first-child strong { color: var(--accent); }
+.callout-key ul { margin-top: 0; }
+
+/* ── Links back to the source video ── */
+.source-time { margin: 0 0 .4em; font-size: .76em; line-height: 1.5; }
+.source-time a { color: var(--text-muted); text-decoration: none; font-variant-numeric: tabular-nums; }
+.source-time a:hover { color: var(--accent); text-decoration: underline; }
+
+/* ── Tables ── */
+.table-scroll { margin: 1.6em 0; overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .9em;
+  line-height: 1.65;
+  border-top: 1.5px solid var(--text-secondary);
+  border-bottom: 1.5px solid var(--text-secondary);
+}
+th { padding: .55em .8em; text-align: left; font-weight: 600; border-bottom: 1px solid var(--text-muted); }
+td { padding: .55em .8em; vertical-align: top; }
+tbody tr + tr td { border-top: 1px solid var(--border-subtle); }
+
+/* ── Code ── */
+code {
+  font-family: var(--font-mono);
+  font-size: .86em;
+  padding: .12em .34em;
+  border-radius: 4px;
+  background: var(--bg-code);
+  color: var(--code-text);
+}
+pre {
+  margin: 1.5em 0;
+  padding: 1em 1.15em;
+  overflow-x: auto;
+  line-height: 1.6;
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+}
+pre code { padding: 0; background: none; font-size: .84em; }
+.highlight .k, .highlight .kn, .highlight .kd, .highlight .kc, .highlight .kr, .highlight .ow { color: var(--tok-keyword); }
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sd, .highlight .si { color: var(--tok-string); }
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .ch { color: var(--tok-comment); }
+.highlight .m, .highlight .mi, .highlight .mf, .highlight .mh { color: var(--tok-number); }
+
+/* ── Figures ── */
+.book-content { counter-reset: figure; }
+.video-card, .mermaid-card { counter-increment: figure; margin: 2em 0; }
+.video-card img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+}
+.video-wrapper {
+  position: relative;
+  height: 0;
+  padding-bottom: 56.25%; /* 16:9 */
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.video-caption { padding-top: .6em; font-size: .84em; line-height: 1.65; color: var(--text-secondary); }
+.figure-kind { margin-right: .7em; color: var(--text-muted); white-space: nowrap; }
+.figure-kind::before { content: "图 " counter(figure) " · "; }
+.figure-source { display: block; }
+.video-card.fallback { padding: 1em; background: var(--bg-card); border-radius: var(--radius); }
+.figure-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4em 1.2em; margin: 2em 0; }
+.figure-grid .video-card { margin: 0; }
+
+/* ── Lightbox ── */
+.screenshot-card img { cursor: zoom-in; }
+.screenshot-card img:hover { opacity: .92; }
+.lightbox {
+  position: fixed; inset: 0; z-index: 999;
+  display: none; align-items: center; justify-content: center;
+  padding: 24px;
+  background: rgba(16, 17, 19, .94);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 96vw; max-height: 88vh; border-radius: 4px; }
+.lightbox-caption {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 10px 16px;
+  text-align: center; font-size: .85em;
+  color: #f4f2ec; background: #101113;
+}
+
+/* ── Mermaid: source stays selectable when rendering is unavailable ── */
+[hidden] { display: none !important; }
+.mermaid-card { border: 1px solid var(--border-subtle); border-radius: var(--radius); overflow: hidden; }
+.mermaid-toolbar, .mermaid-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.mermaid-toolbar {
+  justify-content: space-between;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.mermaid-label { font-size: .8em; color: var(--text-muted); }
+.mermaid-label::before { content: "图 " counter(figure) " · "; }
+.mermaid-actions button {
+  font: inherit; font-size: .76em;
+  padding: 3px 8px;
+  color: var(--text-secondary);
+  background: none;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.mermaid-actions button:hover { color: var(--accent); border-color: var(--accent); }
+.mermaid-preview { padding: 1.2em 1em; overflow-x: auto; text-align: center; }
+.mermaid-preview svg { max-width: 100%; height: auto; }
+.mermaid-source { border-top: 1px solid var(--border-subtle); }
+.mermaid-source summary { padding: 7px 14px; font-size: .78em; color: var(--text-muted); cursor: pointer; }
+.mermaid-source pre { margin: 0; padding: 1em; border: 0; border-top: 1px solid var(--border-subtle); border-radius: 0; white-space: pre; user-select: text; }
+.mermaid-status { padding: 0 14px 10px; margin: 0; font-size: .8em; color: var(--text-secondary); }
+.mermaid-status:empty { display: none; }
+
+/* ── Closing attribution ── */
+.book-content > hr:last-of-type + p { font-size: .8em; color: var(--text-muted); }
+.book-content > hr:last-of-type + p em { color: inherit; }
+
+/* ── Scrollbars ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }

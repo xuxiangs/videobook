@@ -1,0 +1,5 @@
+# Modified: English interface, 2026-10-30.
+interface:
+  display_name: "VideoBook"
+  short_description: "Turn video lectures into illustrated e-books"
+  default_prompt: "Use $videobook to turn this YouTube or Bilibili video into a detailed illustrated e-book: <URL>."
